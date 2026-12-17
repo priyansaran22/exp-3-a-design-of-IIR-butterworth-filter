@@ -1,4 +1,4 @@
-# IIR-FILTER-DESIGN
+<img width="780" height="1280" alt="image" src="https://github.com/user-attachments/assets/5135ec82-4142-471d-aab5-faea10e90bc0" /># IIR-FILTER-DESIGN
 # EXP 3 A: DESIGN OF LOW PASS BUTTERWORTH FILTER USING BILINEAR TRANSFORMATION TECHNIQUE
 
 # AIM: 
@@ -62,7 +62,8 @@ Hz = horner(hs, (2/T)*((z-1)/(z+1)));
 disp('Digital LPF Transfer Function H(Z) = ');
 disp(Hz);
 
-// Frequency Response
+// Frequency Response!
+
 HW = frmag(Hz, 512);
 
 // Plot Frequency Response
@@ -73,6 +74,12 @@ plot(w/%pi, abs(HW));
 xlabel('Normalized Digital Frequency (w)');
 ylabel('Magnitude');
 title('Frequency Response of Butterworth IIR LPF');
+
+# CALCULATION : 
+<img width="780" height="1280" alt="image" src="https://github.com/user-attachments/assets/03f2abf5-3776-48d3-bc36-219a24b623b4" />
+<img width="906" height="1280" alt="image" src="https://github.com/user-attachments/assets/77047700-c9e0-4345-9c33-468994f4ec74" />
+<img width="810" height="1280" alt="image" src="https://github.com/user-attachments/assets/71131c9d-b020-4bc3-9eb2-1765ff007e48" />
+<img width="1280" height="804" alt="image" src="https://github.com/user-attachments/assets/3ee16410-72fc-4fc1-8c7a-d2ea127ca118" />
 
 
 # OUTPUT: 
