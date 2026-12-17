@@ -9,70 +9,23 @@ PC installed with SCILAB.
 
 # PROGRAM: 
 
+clc; clear; clf;
 
-clc;
-clear;
-close;
+wp = input("Enter the pass band frequency (Radians )= "); ws = input("Enter the stop band frequency (Radians )= "); ap = input("Enter the pass band attenuation (dB)= "); as = input("Enter the stop band attenuation (dB)= "); T = input("Enter the Value of sampling Time= ");
 
-// Input specifications
-wp = input('Enter the pass band frequency (Radians) = ');
-ws = input('Enter the stop band frequency (Radians) = ');
-alphap = input('Enter the pass band attenuation (dB) = ');
-alphas = input('Enter the stop band attenuation (dB) = ');
-T = input('Enter the value of sampling time = ');
+omegap = (2 / T) * tan(wp / 2); omegas = (2 / T) * tan(ws / 2); disp(omegap, "omegap="); disp(omegas, "omegas=");
 
-// Pre-warping using Bilinear Transformation
-omegap = (2/T)*tan(wp/2);
-disp(omegap, 'omegap = ');
+num_N = log10((10^(0.1 * as) - 1) / (10^(0.1 * ap) - 1)); den_N = 2 * log10(omegas / omegap); N = ceil(num_N / den_N); disp(N, "N=", "Round off value of N=");
 
-omegas = (2/T)*tan(ws/2);
-disp(omegas, 'omegas = ');
+omegac = omegap / ((10^(0.1 * ap) - 1)^(1 / (2 * N))); disp(omegac, "omegac=");
 
-// Calculation of filter order
-N = log10(((10^(0.1*alphas))-1)/((10^(0.1*alphap))-1)) / (2*log10(omegas/omegap));
+[pols, gn] = zpbutt(N, 1); s = poly(0, 's'); Hs_norm = gn / real(poly(pols, 's')); disp(Hs_norm, "Normalised Analog LPF Transfer function H(S)=");
 
-disp(N, 'N = ');
+Hs = horner(Hs_norm, s / omegac); disp(Hs, "Analog LPF Transfer function H(S)=");
 
-N = ceil(N);
-disp(N, 'Rounded value of N = ');
+z = poly(0, 'z'); Hz = horner(Hs, (2 / T) * ((z - 1) / (z + 1))); disp(Hz, "Digital LPF Transfer function H(Z)=");
 
-// Calculation of cut-off frequency
-omegac = omegap / (((10^(0.1*alphap))-1)^(1/(2*N)));
-
-disp(omegac, 'omegac = ');
-
-// Normalized Analog LPF Transfer Function
-disp('Normalized Analog LPF Transfer Function H(S) = ');
-
-hs_Normalised = analpf(N, 'butt', [0,0], 1);
-disp(hs_Normalised);
-
-// Analog LPF Transfer Function
-disp('Analog LPF Transfer Function H(S) = ');
-
-hs = analpf(N, 'butt', [0,0], omegac);
-disp(hs);
-
-// Bilinear Transformation
-z = poly(0, 'z');
-
-Hz = horner(hs, (2/T)*((z-1)/(z+1)));
-
-disp('Digital LPF Transfer Function H(Z) = ');
-disp(Hz);
-
-// Frequency Response!
-
-HW = frmag(Hz, 512);
-
-// Plot Frequency Response
-w = 0:%pi/511:%pi;
-
-plot(w/%pi, abs(HW));
-
-xlabel('Normalized Digital Frequency (w)');
-ylabel('Magnitude');
-title('Frequency Response of Butterworth IIR LPF');
+[Hw, w] = frmag(Hz, 512); plot(2 * w, abs(Hw)); xgrid(); xtitle("Frequency Response of Butterworth IIR LPF", "Normalized Digital Frequency w", "Magnitude");
 
 # CALCULATION : 
 <img width="780" height="1280" alt="image" src="https://github.com/user-attachments/assets/03f2abf5-3776-48d3-bc36-219a24b623b4" />
@@ -82,7 +35,8 @@ title('Frequency Response of Butterworth IIR LPF');
 
 
 # OUTPUT: 
-<img width="1600" height="1316" alt="image" src="https://github.com/user-attachments/assets/e3404d0a-c718-4cd0-a6b6-a96de00ee7d6" />
+<img width="623" height="1279" alt="image" src="https://github.com/user-attachments/assets/ee2fc221-075b-4657-aaeb-1d325099aef8" />
+
 
 
 # RESULT: 
