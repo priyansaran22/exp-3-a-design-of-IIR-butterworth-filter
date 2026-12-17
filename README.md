@@ -1,4 +1,3 @@
-<img width="780" height="1280" alt="image" src="https://github.com/user-attachments/assets/5135ec82-4142-471d-aab5-faea10e90bc0" /># IIR-FILTER-DESIGN
 # EXP 3 A: DESIGN OF LOW PASS BUTTERWORTH FILTER USING BILINEAR TRANSFORMATION TECHNIQUE
 
 # AIM: 
